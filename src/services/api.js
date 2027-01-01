@@ -1,6 +1,8 @@
 import { AUTH_TOKEN_KEY } from '../context/authContext.js'
 
-const API_BASE_URL = import.meta.env.DEV ? '' : import.meta.env.VITE_API_BASE_URL ?? ''
+const API_BASE_URL = import.meta.env.DEV
+  ? ''
+  : import.meta.env.VITE_API_BASE_URL || 'https://task-manager-api-5z6c.onrender.com'
 
 export async function apiRequest(path, options = {}) {
   const headers = new Headers(options.headers)

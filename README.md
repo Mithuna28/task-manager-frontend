@@ -17,4 +17,4 @@ From this directory, install dependencies with `npm install`, then start Vite wi
 
 The navigation bar links to the main pages. `/` redirects to `/tasks`; unauthenticated users are redirected to `/login`.
 
-`src/context/AuthContext.jsx` stores the signed-in user and JWT in local storage. `src/services/api.js` attaches the JWT to API requests and displays API error messages. Set `VITE_API_BASE_URL` in `.env` to the backend origin; Vite proxies `/api` requests during development to avoid requiring backend CORS configuration.
+`src/context/AuthContext.jsx` stores the signed-in user and JWT in local storage. `src/services/api.js` attaches the JWT to API requests and displays API error messages. Production requests use the deployed Render API by default; `VITE_API_BASE_URL` can override that origin. For local development, set `VITE_API_BASE_URL=http://localhost:3000` in `.env`; Vite proxies `/api` requests to that origin. The backend allows cross-origin requests from the deployed Vercel frontend.
